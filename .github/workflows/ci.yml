@@ -1,0 +1,38 @@
+name: Проверки
+
+# Гейт не должен зависеть от того, вспомнил ли человек прогнать проверки локально.
+# Идёт на любой ветке и на каждый pull request — в том числе от внешних людей.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Нижняя граница, заявленная в README. Собираем именно на ней:
+          # если проект перестанет работать на Node 20 — узнаем здесь, а не от пользователя.
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Типы
+        run: npm run lint
+
+      - name: Тесты
+        run: npm run test
+
+      - name: Сборка
+        run: npm run build
+
+      # Тихая регрессия: lint/test/build зелёные, а двойной клик по dist/index.html
+      # даёт пустую страницу. Ловится только реальным рендером по file://.
+      - name: Офлайн-запуск
+        run: bash scripts/check-offline.sh

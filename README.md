@@ -1,5 +1,8 @@
 # Библиотека промтов — Claude Code по-русски
 
+[![Проверки](https://github.com/MiguelKorTes/biblioteka-promtov/actions/workflows/ci.yml/badge.svg)](https://github.com/MiguelKorTes/biblioteka-promtov/actions/workflows/ci.yml)
+[![Лицензия MIT](https://img.shields.io/badge/лицензия-MIT-D97757)](LICENSE)
+
 ### → [Попробовать прямо в браузере](https://miguelkortes.github.io/biblioteka-promtov/)
 
 Готовые промты для [Claude Code](https://claude.com/claude-code) на русском языке. Для тех, кто только начинает вайб-кодить: открыл карточку, вписал своё в подсвеченные поля, нажал «Копировать» — и вставил в Claude Code.
