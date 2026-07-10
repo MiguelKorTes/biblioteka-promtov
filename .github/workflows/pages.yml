@@ -1,0 +1,53 @@
+name: Демо на GitHub Pages
+
+# Собираем приложение и публикуем его как статический сайт.
+# Демо обновляется само при каждом пуше в main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Разрешения нужны действиям deploy-pages: записать сайт и подтвердить деплой.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Параллельные деплои бессмысленны: публикуем последнюю версию, старую не догоняем.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Собираем ровно тем же способом, что и локально: тесты и типы сторожат содержимое.
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
