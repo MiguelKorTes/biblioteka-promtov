@@ -1,0 +1,16 @@
+{
+  "_комментарий": "Шаблон нового промта. Скопируй объект ниже (без полей с подчёркиванием) в src/data/prompts.ru.json. Подробности — в templates/README.md",
+  "id": "kebab-case-идентификатор",
+  "sdlc": "discover | design | build | ship | operate",
+  "cat": "Onboard | Understand | Plan | Prototype | Implement | Test | Refactor | Review | Steer | Git | Release | Debug | Incident | Data | Automate",
+  "roles": ["pm", "design", "docs", "marketing", "security", "ops", "data"],
+  "title": "Заголовок карточки на русском (глагол + результат)",
+  "prompt": "текст промта строчными буквами; заполняемые поля — в {фигурных} скобках",
+  "slots": {
+    "имяСлота": "пример-подсказка, который увидит новичок"
+  },
+  "teaches": "Почему это работает: 1–2 предложения, объясняющие приём, а не пересказывающие промт.",
+  "needs": "(необязательно) tracker | gh | browser | db",
+  "paste": "(необязательно) mockup | design | screenshot | plan | error | csv",
+  "src": "workflows | teams | legal | cybersecurity | best-practices | ebook"
+}

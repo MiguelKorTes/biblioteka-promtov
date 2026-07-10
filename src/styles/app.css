@@ -1,0 +1,643 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+.app-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+/* Заголовок-логотип: кнопка без собственного оформления, наследует вид h1 */
+.home-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.home-link:hover {
+  color: var(--accent);
+}
+
+.app-subtitle {
+  color: var(--text-2);
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.theme-toggle,
+.learn-open {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.learn-open {
+  color: var(--accent);
+}
+
+.learn-open:hover {
+  background: var(--accent-bg);
+}
+
+/* Онбординг-подсказка для новичка */
+.onboard {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.onboard[open] {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.onboard-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.onboard-summary::-webkit-details-marker {
+  display: none;
+}
+
+.onboard-summary::after {
+  content: '⌄';
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--text-4);
+  transition: transform 0.15s ease;
+}
+
+.onboard[open] .onboard-summary::after {
+  transform: rotate(180deg);
+}
+
+.onboard-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-card);
+}
+
+.onboard-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.onboard-body {
+  padding: 4px 16px 16px;
+}
+
+.onboard-intro {
+  margin: 0 0 4px;
+  color: var(--text-2);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.onboard-steps {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.onboard-steps li {
+  margin-bottom: 4px;
+}
+
+.onboard-install {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.onboard-install a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.onboard-install a:hover {
+  text-decoration: underline;
+}
+
+/* Поиск */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.search svg {
+  color: var(--text-4);
+  flex-shrink: 0;
+}
+
+.search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+}
+
+/* Подсказка хоткея «/» — справа в поле поиска */
+.search-kbd {
+  flex-shrink: 0;
+  min-width: 20px;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text-4);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.search input::placeholder {
+  color: var(--text-4);
+}
+
+/* Теги-фильтры */
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.tag {
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-2);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.tag:hover {
+  background: var(--surface);
+}
+
+.tag.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.tag.start {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.tag.start.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.tag.fav {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.tag.fav.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Счётчик избранного внутри пилюли */
+.tag-badge {
+  margin-left: 6px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.tag-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.tag-clear {
+  border: none;
+  background: none;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text-4);
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.tag-clear:hover {
+  color: var(--text-2);
+}
+
+.tag-count {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--text-4);
+}
+
+/* Заголовки групп: фаза · категория */
+.group-h {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-4);
+  margin: 24px 0 12px;
+}
+
+.group-h .phase {
+  color: var(--text-3);
+}
+
+/* Карточка промта */
+.card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  margin-bottom: 12px;
+  background: var(--bg);
+  overflow: hidden;
+  padding: 14px 18px;
+}
+
+.card.open {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+/* Заголовок и звезда — соседи: кнопка внутри кнопки недопустима */
+.card-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.card-head {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.fav-btn {
+  flex: none;
+  border: none;
+  background: transparent;
+  padding: 0 2px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-4);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.fav-btn:hover {
+  color: var(--accent);
+}
+
+.fav-btn.on {
+  color: var(--accent);
+}
+
+.fav-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.card-head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.card-title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.chip {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.card-preview {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text-3);
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.label {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-4);
+  margin: 12px 0 8px;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--text-3);
+  margin: 0 0 10px;
+}
+
+.hint-chip {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-bottom: 1.5px dashed var(--accent);
+  border-radius: 3px 3px 0 0;
+  padding: 1px 5px;
+}
+
+/* Терминальный блок с промтом */
+.prompt-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 18px;
+  background: var(--prompt-box-bg);
+  color: var(--prompt-box-text);
+  border-radius: var(--radius-box);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.prompt-box .caret {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.prompt-box code {
+  flex: 1;
+  background: none;
+  padding: 0;
+  color: inherit;
+  white-space: pre-wrap;
+  line-height: inherit;
+}
+
+.slot {
+  font-family: var(--font-mono);
+  font-size: inherit;
+  background: rgba(217, 119, 87, 0.15);
+  color: #f0eee6;
+  border: none;
+  border-bottom: 1.5px dashed var(--accent);
+  border-radius: 4px 4px 0 0;
+  padding: 2px 6px;
+  margin: 0 1px;
+  outline: none;
+  min-width: 6ch;
+  max-width: 100%;
+  box-sizing: content-box;
+  cursor: text;
+}
+
+.slot:hover {
+  background: rgba(217, 119, 87, 0.22);
+}
+
+.slot:focus {
+  background: rgba(217, 119, 87, 0.28);
+  border-bottom-style: solid;
+}
+
+.slot::placeholder {
+  color: rgba(240, 238, 230, 0.4);
+  font-style: italic;
+}
+
+.copy-btn {
+  font-size: 12.5px;
+  font-family: inherit;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.teaches {
+  display: block;
+  font-size: 15.5px;
+  color: var(--text-2);
+  margin: 4px 0 0;
+  line-height: 1.6;
+}
+
+.empty {
+  padding: 32px;
+  text-align: center;
+  color: var(--text-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+}
+
+.show-all {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 4px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+  background: transparent;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--accent);
+  text-align: center;
+  cursor: pointer;
+}
+
+.show-all:hover {
+  background: var(--accent-bg);
+  border-style: solid;
+}
+
+/* Обучающий раздел «Что делает эти промты рабочими» */
+.learn {
+  counter-reset: learn;
+}
+
+.learn-back {
+  display: inline-block;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--accent);
+  padding: 4px 0;
+  margin-bottom: 18px;
+  cursor: pointer;
+}
+
+.learn-back:hover {
+  text-decoration: underline;
+}
+
+.learn-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 12px;
+  line-height: 1.25;
+}
+
+.learn-intro {
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin: 0 0 32px;
+  max-width: 62ch;
+}
+
+.learn-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.learn-item {
+  position: relative;
+  counter-increment: learn;
+  padding: 0 0 28px 48px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.learn-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.learn-item::before {
+  content: counter(learn);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.learn-item-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 3px 0 8px;
+  line-height: 1.35;
+}
+
+.learn-item-body {
+  font-size: 15.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+  margin: 0 0 16px;
+  max-width: 62ch;
+}

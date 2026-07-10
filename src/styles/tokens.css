@@ -1,0 +1,59 @@
+/*
+ * Дизайн-токены Anthropic — сняты с оригинальной библиотеки промтов
+ * https://code.claude.com/docs/en/prompt-library
+ * Не менять значения вручную — это единый источник правды для всего UI.
+ */
+:root {
+  /* Фирменный акцент Anthropic ("clay") */
+  --accent: #d97757;
+  --accent-bg: rgba(217, 119, 87, 0.07);
+  --accent-bg-hover: rgba(217, 119, 87, 0.15);
+
+  /* Поверхности (светлая тема) */
+  --bg: #ffffff;
+  --surface: #fafaf7;
+  --border: #e8e6dc;
+  --border-subtle: rgba(31, 30, 29, 0.08);
+
+  /* Текст */
+  --text: #141413;
+  --text-2: #5e5d59;
+  --text-3: #73726c;
+  --text-4: #9c9a92;
+
+  /* Терминальный блок промта — всегда тёмный, как в оригинале */
+  --prompt-box-bg: #141413;
+  --prompt-box-text: #f0eee6;
+
+  --font-sans: 'Anthropic Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-card: 10px;
+  --radius-box: 8px;
+  --radius-pill: 999px;
+}
+
+/* Тёмная тема — значения из .dark .pl оригинала */
+[data-theme='dark'] {
+  --bg: #1f1e1d;
+  --surface: #262624;
+  --border: #3d3d3a;
+  --border-subtle: rgba(240, 238, 230, 0.08);
+  --text: #f0eee6;
+  --text-2: #bfbdb4;
+  --text-3: #91908a;
+  --text-4: #73726c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1f1e1d;
+    --surface: #262624;
+    --border: #3d3d3a;
+    --border-subtle: rgba(240, 238, 230, 0.08);
+    --text: #f0eee6;
+    --text-2: #bfbdb4;
+    --text-3: #91908a;
+    --text-4: #73726c;
+  }
+}
